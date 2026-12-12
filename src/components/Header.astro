@@ -11,7 +11,6 @@
  * <Header variant="fullWidth" />
  * ```
  */
-import ThemeToggle from './ThemeToggle.astro';
 import Logo from './Logo.astro';
 import { site } from '@/config/site';
 import { ui } from '@/config/ui';
@@ -42,7 +41,7 @@ const containerClass =
     </div>
 
     <!-- Desktop Navigation (hidden on mobile) -->
-    <nav class="hidden md:flex items-center gap-6 text-sm">
+    <nav class="hidden md:flex ml-auto items-center gap-6 text-sm">
       {
         navItems.map((item) => {
           const isActive =
@@ -50,6 +49,8 @@ const containerClass =
           return (
             <a
               href={item.href}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
               class:list={[
                 'inline-block py-2 transition-colors',
                 isActive
@@ -66,10 +67,9 @@ const containerClass =
     </nav>
 
     <!-- Desktop Actions (hidden on mobile) -->
-    <div class="hidden md:flex items-center space-x-2">
-      <ThemeToggle />
-      {
-        cta && (
+    {
+      cta && (
+        <div class="hidden md:flex items-center space-x-2">
           <a
             href={cta.href}
             target={cta.external ? '_blank' : undefined}
@@ -94,13 +94,12 @@ const containerClass =
               </svg>
             )}
           </a>
-        )
-      }
-    </div>
+        </div>
+      )
+    }
 
     <!-- Mobile Actions (visible on mobile) -->
     <div class="flex md:hidden items-center space-x-2">
-      <ThemeToggle />
       <button
         id="mobile-menu-button"
         class="inline-flex items-center justify-center rounded-md p-2 hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
@@ -140,6 +139,8 @@ const containerClass =
           return (
             <a
               href={item.href}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
               class:list={[
                 'block px-3 py-2 rounded-md text-base font-medium transition-colors',
                 isActive

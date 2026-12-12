@@ -266,7 +266,13 @@
         "features": {
           "type": "string[]",
           "required": false,
-          "description": "Optional list of feature bullet points rendered with checkmark SVG icons"
+          "description": "Optional list of feature bullet points"
+        },
+        "featureMarker": {
+          "type": "'check' | 'dash'",
+          "required": false,
+          "default": "check",
+          "description": "Marker displayed before each feature item"
         },
         "image": {
           "type": "{ src: ImageMetadata | string; alt: string }",
@@ -278,12 +284,18 @@
           "required": false,
           "default": "right",
           "description": "Which side the image column appears on when image is set. 'left' uses lg:grid-flow-dense to reorder columns visually. Ignored without image."
+        },
+        "imageFit": {
+          "type": "'cover' | 'natural'",
+          "required": false,
+          "default": "cover",
+          "description": "Image display mode. 'cover' crops to a 4:3 frame; 'natural' preserves the image's original aspect ratio."
         }
       },
       "example": "---\nimport ContentBlock from \"@/components/sections/ContentBlock.astro\";\nimport workshop from \"@/assets/workshop.jpg\";\n---\n\n<ContentBlock\n  tagline=\"How we work\"\n  title=\"Every loaf is shaped by hand\"\n  description=\"We start the dough the evening before and bake from four in the morning.\"\n  features={[\"Sourdough fermented for 18 hours\", \"Flour from a mill 30 km away\"]}\n  image={{ src: workshop, alt: \"Baker shaping loaves on a floured wooden table\" }}\n  imageSide=\"left\"\n/>",
       "features": ["responsive", "dark-mode"],
       "category": "content",
-      "notes": "Without image the section is a single text column (max-w-3xl); there is no placeholder. Pass image only with a real image the user supplied."
+      "notes": "Without image the section is a single text column (max-w-3xl); there is no placeholder. Pass image only with a real image the user supplied. Use imageFit='natural' for portrait or collage images."
     },
     {
       "name": "LogoCloud",

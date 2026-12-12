@@ -1,64 +1,11 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Hero from '@/components/sections/Hero.astro';
-import LogoCloud from '@/components/sections/LogoCloud.astro';
 import Features from '@/components/sections/Features.astro';
 import ContentBlock from '@/components/sections/ContentBlock.astro';
-import IntegrationGrid from '@/components/sections/IntegrationGrid.astro';
 import type { IconName } from '@/lib/icons';
 import Stats from '@/components/sections/Stats.astro';
 import FAQ from '@/components/sections/FAQ.astro';
 import { kitStats } from '@/components/demos/kit-stats';
-
-const logos = [
-  { name: 'Astro', src: '/icons/tech/astro.svg' },
-  { name: 'Tailwind', src: '/icons/tech/tailwind.svg' },
-  { name: 'React', src: '/icons/tech/react.svg' },
-  { name: 'TypeScript', src: '/icons/tech/typescript.svg' },
-  { name: 'shadcn/ui', src: '/icons/tech/shadcn.svg' },
-];
-
-// Agents tested end to end in the 4.0 dogfood runs (docs/maintainers/dogfood-4.0.md) and agents
-// whose vendor documentation says they read AGENTS.md and Agent Skills
-// (docs/agents/supported-agents.md). Nothing else is listed.
-const agents = [
-  {
-    name: 'Claude Code',
-    href: 'https://code.claude.com/docs/en/overview',
-    subtitle: 'Tested end to end in 4.0',
-    iconSrc: '/icons/ai-tools/claude.svg',
-  },
-  {
-    name: 'OpenAI Codex',
-    href: 'https://learn.chatgpt.com/docs/agent-configuration/agents-md',
-    subtitle: 'Tested end to end in 4.0',
-    iconSrc: '/icons/ai-tools/openai.svg',
-  },
-  {
-    name: 'Cursor',
-    href: 'https://cursor.com/docs',
-    subtitle: 'AGENTS.md and skills natively',
-    iconSrc: '/icons/ai-tools/cursor.svg',
-  },
-  {
-    name: 'GitHub Copilot',
-    href: 'https://docs.github.com/en/copilot',
-    subtitle: 'Coding agent and VS Code agent mode',
-    iconSrc: '/icons/ai-tools/githubcopilot.svg',
-  },
-  {
-    name: 'Gemini CLI',
-    href: 'https://github.com/google-gemini/gemini-cli',
-    subtitle: 'AGENTS.md via .gemini/settings.json',
-    iconSrc: '/icons/ai-tools/gemini.svg',
-  },
-  {
-    name: 'Windsurf',
-    href: 'https://docs.devin.ai/desktop/cascade/agents-md',
-    subtitle: 'AGENTS.md and skills natively',
-    iconSrc: '/icons/ai-tools/windsurf.svg',
-  },
-];
 
 const features: { title: string; description: string; icon: IconName }[] = [
   {
@@ -99,11 +46,11 @@ const features: { title: string; description: string; icon: IconName }[] = [
   },
 ];
 
-const howItWorks = [
-  '1. Get AstroDeck: download it, or paste the prompt above into your coding agent and let it set everything up.',
-  '2. Describe your site in one sentence, or put your texts, logo or design notes into the brief/ folder. The agent asks a few questions.',
-  '3. The agent removes the demo, adds your name, colors and pages, and shows you a preview.',
-  '4. Before it hands the site over, it runs the automatic checks and a launch check, and lists anything still open.',
+const aboutChloe = [
+  "My hobbies : I really enjoy drawing stickmans! I also like to ski, during winter. I really like to play volleyball too! My ultimate favorite hobby to do is to play basketball 🏀\n-> My favorite basketball players are Shai Gilgeous Alexander, Ja Morant, Ja Morant, Allen Iverson, Kyrie Irving, and Anthony Edwards ( I'm sorry I like a bunch of players ...)",
+  'My favorite foods : I really like chicken nuggets! I like strawberries and mangoes, since they are both sweet. I like to drink either ice chocolate, or strawberry drinks :)',
+  'My favorite animals : I really love dogs and horses! However, I am kind of allergic to them :(',
+  'Some Random Infos : I like Jellycats, Fugglers, Caprisun, SpongeBob, and PeppaPig 🤩',
 ];
 
 const faqs = [
@@ -144,51 +91,48 @@ const faqs = [
   title="Build Your Website with a Coding Agent"
   description="Free, open-source Astro starter kit for building websites with a coding agent. Describe your site in Claude Code, Codex or Cursor and get a checked result."
 >
-  <Hero
-    badge={{ label: 'v4.0 — Open Source & MIT', href: '/changelog' }}
-    title="Build your website with your coding agent."
-    subtitle="Download AstroDeck, open it in <mark>Claude Code, Codex, Cursor or another coding agent</mark>, and describe your site — in one sentence or with a full brief. The agent follows a <mark>guided workflow</mark> from brief to finished pages, and the result is checked by <mark>npm run verify</mark> and the bundled <mark>vibe2prod</mark> audit."
-    prompt="Clone https://github.com/holger1411/astrodeck into a new folder, run npm install and follow its AGENTS.md. Then build my website for: [your business or project in one sentence]. If I give you a brief or a DESIGN.md, put it in brief/ and use it."
-    primaryCta={{
-      href: 'https://github.com/holger1411/astrodeck/releases/latest',
-      label: 'Download AstroDeck',
-    }}
-    secondaryCta={{ href: 'https://github.com/holger1411/astrodeck', label: 'GitHub' }}
-  />
+  <h1 class="sr-only">Chloe</h1>
+  <div class="text-left">
+    <ContentBlock
+      title="All about Chloe"
+      description="Hello, my name is Chloe Koo. These lists below are infos that you'd like to know about :)"
+      features={aboutChloe}
+      featureMarker="dash"
+      image={{
+        src: '/images/chloe-interests-collage.webp',
+        alt: 'A collage of horses, basketball imagery, a yellow cartoon character, and dogs.',
+      }}
+      imageSide="left"
+      imageFit="natural"
+    />
+  </div>
 
-  <LogoCloud title="Built with:" logos={logos} />
-
-  <ContentBlock
-    tagline="How it works"
-    title="From an idea to a live website in four steps"
-    description="You do not need to know how to code. You describe what you want; the coding agent does the technical work and shows you the result."
-    features={howItWorks}
-  />
-
-  <IntegrationGrid
-    title="Works with the agent you already use"
-    subtitle="Agent-first"
-    items={agents}
-    cta={{ href: '/docs#agents', label: 'Supported agents in detail' }}
-  >
-    <p>
-      AstroDeck speaks the open standards: an{' '}
-      <a href="https://agents.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a> index that names
-      the golden rules and the right skill for each task, and portable{' '}
-      <a href="https://agentskills.io" target="_blank" rel="noopener noreferrer">Agent Skills</a> in .agents/skills/
-      for building a site, adding pages and sections, theming and removing the demo.
-    </p>
-    <p>
-      Nothing in the workflow depends on one vendor. Claude Code reads the same files through a
-      one-line CLAUDE.md import and a generated skills mirror, and gets an optional review subagent
-      and guard hook on top.
-    </p>
-    <p slot="footer">
-      Claude Code and Codex: tested end to end in 4.0. The others: listed because their vendor docs
-      say they read AGENTS.md and Agent Skills; not run for 4.0. Other agents that read AGENTS.md
-      may work too.
-    </p>
-  </IntegrationGrid>
+  <section class="py-16 md:py-24 px-6">
+    <div class="container max-w-5xl mx-auto grid items-start gap-8 md:grid-cols-2 lg:grid-cols-4">
+      <div class="aspect-[2/3] w-full overflow-hidden rounded-lg lg:col-start-3">
+        <img
+          src="/images/chloe-activities-collage.webp"
+          alt="A collage of skiing, basketball and volleyball imagery, dogs, snacks, and favorite characters."
+          width="768"
+          height="1116"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-contain"
+        />
+      </div>
+      <div class="aspect-[2/3] w-full overflow-hidden rounded-lg lg:col-start-4">
+        <img
+          src="/images/chloe-personal-collage.webp"
+          alt="A collage of Chloe's favorite animals, characters, snacks, and sports."
+          width="620"
+          height="1084"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-contain"
+        />
+      </div>
+    </div>
+  </section>
 
   <div class="section-inverted py-8">
     <Stats

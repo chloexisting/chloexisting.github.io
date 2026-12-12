@@ -14,10 +14,23 @@ interface Props {
   features?: string[];
   image?: { src: ImageMetadata | string; alt: string };
   imageSide?: 'left' | 'right';
+  imageFit?: 'cover' | 'natural';
+  featureMarker?: 'check' | 'dash';
 }
 
-const { tagline, title, description, features, image, imageSide = 'right' } = Astro.props;
+const {
+  tagline,
+  title,
+  description,
+  features,
+  image,
+  imageSide = 'right',
+  imageFit = 'cover',
+  featureMarker = 'check',
+} = Astro.props;
 const imageLeft = !!image && imageSide === 'left';
+const imageClass =
+  imageFit === 'natural' ? 'h-auto w-full object-contain' : 'aspect-[4/3] w-full object-cover';
 ---
 
 <section class="py-16 md:py-24 px-6">
@@ -45,19 +58,25 @@ const imageLeft = !!image && imageSide === 'left';
             <ul class="space-y-3 pt-2">
               {features.map((feature) => (
                 <li class="flex items-start gap-3">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="h-5 w-5 text-primary mt-0.5 flex-shrink-0"
-                  >
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  <span class="text-muted-foreground">{feature}</span>
+                  {featureMarker === 'dash' ? (
+                    <span class="w-5 shrink-0 text-muted-foreground" aria-hidden="true">
+                      -
+                    </span>
+                  ) : (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="h-5 w-5 text-primary mt-0.5 flex-shrink-0"
+                    >
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  )}
+                  <span class="whitespace-pre-line text-muted-foreground">{feature}</span>
                 </li>
               ))}
             </ul>
@@ -75,7 +94,7 @@ const imageLeft = !!image && imageSide === 'left';
                 height="600"
                 loading="lazy"
                 decoding="async"
-                class="aspect-[4/3] w-full object-cover"
+                class={imageClass}
               />
             ) : (
               <Image
@@ -83,7 +102,7 @@ const imageLeft = !!image && imageSide === 'left';
                 alt={image.alt}
                 widths={[480, 800, 1200]}
                 sizes="(min-width: 1024px) 480px, 100vw"
-                class="aspect-[4/3] w-full object-cover"
+                class={imageClass}
               />
             )}
           </div>

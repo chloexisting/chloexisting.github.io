@@ -60,23 +60,17 @@ export const site: SiteConfig = {
   titleTemplate: '%s | AstroDeck',
   author: 'Holger Könemann',
   logo: {
-    text: 'AstroDeck',
-    // AstroDeck deck mark (demo branding; starter:clean replaces this file)
-    svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor"><rect x="6" y="8" width="14" height="18" rx="2" opacity="0.9"/><rect x="9" y="6" width="14" height="18" rx="2" opacity="0.7"/><rect x="12" y="4" width="14" height="18" rx="2" opacity="0.5"/><path d="M19 12 L20 15 L23 15 L20.5 17 L21.5 20 L19 18 L16.5 20 L17.5 17 L15 15 L18 15 Z" opacity="0.3"/></svg>',
+    text: 'Chloe',
   },
   nav: [
-    { href: '/', label: 'Home' },
-    { href: '/pages', label: 'Pages' },
-    { href: '/sections', label: 'Sections' },
-    { href: '/components', label: 'Components' },
-    { href: '/docs', label: 'Docs' },
-    { href: '/changelog', label: 'Changelog' },
+    { href: '/', label: 'About' },
+    { href: 'https://github.com/holger1411/astrodeck', label: 'Project', external: true },
+    {
+      href: 'https://github.com/holger1411/astrodeck/issues',
+      label: 'Contact',
+      external: true,
+    },
   ],
-  headerCta: {
-    label: 'GitHub',
-    href: 'https://github.com/holger1411/astrodeck',
-    external: true,
-  },
   footer: {
     tagline:
       'Open-source Astro starter kit for building websites with your coding agent, checked by npm run verify and vibe2prod.',
